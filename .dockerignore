@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+README.md
+k8s
+npm-debug.log

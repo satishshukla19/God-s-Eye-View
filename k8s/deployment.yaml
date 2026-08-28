@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gods-eye-view
+  namespace: gods-eye
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: gods-eye-view
+
+  template:
+    metadata:
+      labels:
+        app: gods-eye-view
+
+    spec:
+      containers:
+        - name: gods-eye-view
+
+          image: acrmicroservicesprod001.azurecr.io/gods-eye-view:v1
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 4173
+
+          env:
+            - name: GOOGLE_MAPS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gods-eye-secrets
+                  key: GOOGLE_MAPS_API_KEY
+
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+
+            limits:
+              cpu: "1"
+              memory: "2Gi"
+
+          readinessProbe:
+            tcpSocket:
+              port: 4173
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+          livenessProbe:
+            tcpSocket:
+              port: 4173
+            initialDelaySeconds: 30
+            periodSeconds: 20

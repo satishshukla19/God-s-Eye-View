@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gods-eye-view-service
+  namespace: gods-eye
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: gods-eye-view
+
+  ports:
+    - name: http
+      port: 80
+      targetPort: 4173
+      protocol: TCP
